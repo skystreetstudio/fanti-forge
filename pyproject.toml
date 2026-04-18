@@ -1,0 +1,45 @@
+[project]
+name = "fanti-forge"
+version = "0.1.0"
+description = "繁體熔爐 — 一鍵繁中救援艦,給台港澳星馬繁中圈的自救武器"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "skystreetstudio", email = "skystreet49@gmail.com" }
+]
+requires-python = ">=3.11"
+keywords = ["i18n", "traditional-chinese", "zh-TW", "zh-Hant", "opencc", "taiwan", "繁體中文"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Natural Language :: Chinese (Traditional)",
+    "Topic :: Software Development :: Internationalization",
+]
+dependencies = [
+    "opencc-python-reimplemented>=0.1.7",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+ft = "fanti_forge.cli:main"
+fanti-forge = "fanti_forge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/skystreetstudio/fanti-forge"
+Repository = "https://github.com/skystreetstudio/fanti-forge"
+Issues = "https://github.com/skystreetstudio/fanti-forge/issues"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fanti_forge*"]
+
+[tool.setuptools.package-data]
+fanti_forge = ["../data/*.json"]
